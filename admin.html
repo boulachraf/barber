@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | BarberPro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Admin-specific styles */
+        .admin-body { background: var(--dark); min-height: 100vh; }
+
+        .admin-login {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .login-card {
+            background: var(--dark-3);
+            border-radius: var(--radius);
+            padding: 3rem;
+            width: 100%;
+            max-width: 420px;
+            border: 1px solid var(--dark-4);
+            text-align: center;
+        }
+
+        .login-card .logo {
+            justify-content: center;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+
+        .login-card h2 {
+            font-family: var(--font-heading);
+            margin-bottom: 0.5rem;
+        }
+
+        .login-card p {
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .login-form .form-group { margin-bottom: 1.5rem; text-align: left; }
+
+        .login-form .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .login-form .form-group input {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            background: var(--dark-4);
+            color: var(--white);
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            border: 2px solid transparent;
+        }
+
+        .login-form .form-group input:focus {
+            border-color: var(--gold);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gold);
+            color: var(--black);
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+
+        .login-btn:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .login-error {
+            color: var(--danger);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            min-height: 1.2rem;
+        }
+
+        /* Dashboard */
+        .admin-dashboard { display: none; }
+        .admin-dashboard.active { display: block; }
+
+        .admin-header {
+            background: var(--dark-2);
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--dark-4);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .admin-header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .admin-header .logo { font-size: 1.3rem; }
+
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .admin-user span { color: var(--gray-light); font-size: 0.9rem; }
+
+        .logout-btn {
+            background: transparent;
+            color: var(--danger);
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--danger);
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .logout-btn:hover {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        .dashboard-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--dark-3);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            border: 1px solid var(--dark-4);
+        }
+
+        .stat-card .stat-icon {
+            width: 45px; height: 45px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card .stat-icon.gold { background: rgba(212, 168, 83, 0.15); color: var(--gold); }
+        .stat-card .stat-icon.green { background: rgba(40, 167, 69, 0.15); color: var(--success); }
+        .stat-card .stat-icon.red { background: rgba(220, 53, 69, 0.15); color: var(--danger); }
+        .stat-card .stat-icon.blue { background: rgba(0, 123, 255, 0.15); color: #007bff; }
+
+        .stat-card h3 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            letter-spacing: 1px;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-card p {
+            color: var(--gray);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .dashboard-section {
+            background: var(--dark-3);
+            border-radius: var(--radius);
+            border: 1px solid var(--dark-4);
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .section-header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--dark-4);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .section-header-bar h3 {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-header-bar h3 i { color: var(--gold); }
+
+        .filter-controls {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: var(--dark-4);
+            color: var(--gray-light);
+            border: 1px solid transparent;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .appointments-list {
+            padding: 0;
+        }
+
+        .appointment-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr auto;
+            align-items: center;
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid var(--dark-4);
+            gap: 1rem;
+            transition: var(--transition);
+        }
+
+        .appointment-item:hover {
+            background: var(--dark-2);
+        }
+
+        .appointment-item:last-child { border-bottom: none; }
+
+        .apt-client h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .apt-client span {
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        .apt-service {
+            font-size: 0.9rem;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .apt-datetime {
+            font-size: 0.85rem;
+        }
+
+        .apt-datetime .date { font-weight: 600; }
+        .apt-datetime .time { color: var(--gray); }
+
+        .apt-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .apt-status.confirmed { background: rgba(40, 167, 69, 0.15); color: var(--success); }
+        .apt-status.pending { background: rgba(255, 193, 7, 0.15); color: var(--warning); }
+        .apt-status.cancelled { background: rgba(220, 53, 69, 0.15); color: var(--danger); }
+
+        .apt-actions {
+            display: flex;
+            gap: 0.3rem;
+        }
+
+        .apt-action-btn {
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            background: var(--dark-4);
+            color: var(--gray-light);
+            border: 1px solid var(--dark-3);
+        }
+
+        .apt-action-btn.accept:hover {
+            background: var(--success);
+            color: var(--white);
+            border-color: var(--success);
+        }
+
+        .apt-action-btn.cancel:hover {
+            background: var(--danger);
+            color: var(--white);
+            border-color: var(--danger);
+        }
+
+        .apt-action-btn.delete:hover {
+            background: var(--danger);
+            color: var(--white);
+            border-color: var(--danger);
+        }
+
+        .empty-state {
+            padding: 3rem;
+            text-align: center;
+            color: var(--gray);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .time-slots-admin {
+            padding: 1.5rem;
+        }
+
+        .time-slots-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .time-slot-admin {
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            background: var(--dark-4);
+            color: var(--gray-light);
+            font-size: 0.85rem;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: var(--transition);
+        }
+
+        .time-slot-admin.blocked {
+            background: rgba(220, 53, 69, 0.15);
+            color: var(--danger);
+            border-color: var(--danger);
+            text-decoration: line-through;
+        }
+
+        .time-slot-admin:hover {
+            border-color: var(--gold);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .back-link:hover { color: var(--gold); }
+
+        @media (max-width: 768px) {
+            .appointment-item {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+
+            .apt-actions {
+                justify-content: flex-start;
+            }
+
+            .section-header-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="admin-body">
+    <!-- Login Screen -->
+    <div class="admin-login" id="loginScreen">
+        <div class="login-card">
+            <a href="index.html" class="logo">
+                <i class="fas fa-cut"></i>
+                <span>Barber<span class="gold">Pro</span></span>
+            </a>
+            <h2>Admin Login</h2>
+            <p>Enter your credentials to access the dashboard</p>
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="adminEmail">Email</label>
+                    <input type="email" id="adminEmail" placeholder="admin@barberpro.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" placeholder="Enter password" required>
+                </div>
+                <div class="login-error" id="loginError"></div>
+                <button type="submit" class="login-btn" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+            </form>
+            <p style="margin-top: 1.5rem; font-size: 0.8rem; color: var(--gray);">
+                Demo: admin@barberpro.com / admin123
+            </p>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="admin-dashboard" id="dashboard">
+        <header class="admin-header">
+            <div class="admin-header-inner">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-cut"></i>
+                    <span>Barber<span class="gold">Pro</span></span>
+                    <span style="margin-left: 0.5rem; font-size: 0.8rem; color: var(--gray); font-weight: 400;">Admin</span>
+                </a>
+                <div class="admin-user">
+                    <span id="adminEmailDisplay"></span>
+                    <a href="index.html" class="back-link" style="margin-bottom: 0;">
+                        <i class="fas fa-arrow-left"></i> Website
+                    </a>
+                    <button class="logout-btn" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon gold"><i class="fas fa-calendar-check"></i></div>
+                    <h3 id="statTotal">0</h3>
+                    <p>Total Bookings</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+                    <h3 id="statConfirmed">0</h3>
+                    <p>Confirmed</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red"><i class="fas fa-times-circle"></i></div>
+                    <h3 id="statCancelled">0</h3>
+                    <p>Cancelled</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon blue"><i class="fas fa-dollar-sign"></i></div>
+                    <h3 id="statRevenue">$0</h3>
+                    <p>Revenue</p>
+                </div>
+            </div>
+
+            <!-- Appointments -->
+            <div class="dashboard-section">
+                <div class="section-header-bar">
+                    <h3><i class="fas fa-list"></i> Appointments</h3>
+                    <div class="filter-controls">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="confirmed">Confirmed</button>
+                        <button class="filter-btn" data-filter="pending">Pending</button>
+                        <button class="filter-btn" data-filter="cancelled">Cancelled</button>
+                    </div>
+                </div>
+                <div class="appointments-list" id="appointmentsList">
+                    <div class="empty-state">
+                        <i class="fas fa-calendar-times"></i>
+                        <p>No appointments found</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Time Slot Management -->
+            <div class="dashboard-section">
+                <div class="section-header-bar">
+                    <h3><i class="fas fa-clock"></i> Manage Blocked Time Slots</h3>
+                </div>
+                <div class="time-slots-admin">
+                    <p style="color: var(--gray); margin-bottom: 1rem; font-size: 0.9rem;">
+                        Click to block/unblock time slots. Blocked slots won't be available for booking.
+                    </p>
+                    <div class="time-slots-grid" id="blockedSlotsGrid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

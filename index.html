@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BarberPro Booking - Premium barber shop services. Book your appointment online.">
+    <meta name="keywords" content="barber, haircut, beard trim, grooming, booking, appointment">
+    <title>BarberPro Booking | Premium Barber Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader">
+            <div class="scissors">
+                <i class="fas fa-cut"></i>
+            </div>
+            <p>Loading BarberPro...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <i class="fas fa-cut"></i>
+                <span>Barber<span class="gold">Pro</span></span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#booking" class="nav-book-btn">Book Now</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="admin.html" class="admin-link" title="Admin Dashboard">
+                    <i class="fas fa-lock"></i>
+                </a>
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <a href="#home" class="logo">
+                <i class="fas fa-cut"></i>
+                <span>Barber<span class="gold">Pro</span></span>
+            </a>
+            <button class="close-menu" id="closeMenu"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="mobile-nav-links">
+            <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="#services"><i class="fas fa-concierge-bell"></i> Services</a></li>
+            <li><a href="#about"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="#testimonials"><i class="fas fa-star"></i> Reviews</a></li>
+            <li><a href="#booking"><i class="fas fa-calendar-check"></i> Book Now</a></li>
+            <li><a href="admin.html"><i class="fas fa-lock"></i> Admin</a></li>
+        </ul>
+    </div>
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span>✦ EST. 2024 ✦</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="line">Craft Your</span>
+                <span class="line"><span class="gold">Signature</span></span>
+                <span class="line">Look</span>
+            </h1>
+            <p class="hero-subtitle">Where precision meets style. Experience premium grooming services tailored exclusively for the modern gentleman.</p>
+            <div class="hero-buttons">
+                <a href="#booking" class="btn btn-primary">
+                    <i class="fas fa-calendar-check"></i>
+                    Book Appointment
+                </a>
+                <a href="#services" class="btn btn-outline">
+                    <i class="fas fa-concierge-bell"></i>
+                    Our Services
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" data-count="5000">0</span>
+                    <span class="stat-label">Happy Clients</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-count="12">0</span>
+                    <span class="stat-label">Years Experience</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-count="15">0</span>
+                    <span class="stat-label">Expert Barbers</span>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll Down</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Services Preview -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">What We Offer</span>
+                <h2 class="section-title">Our Premium <span class="gold">Services</span></h2>
+                <p class="section-desc">From classic cuts to modern styles, we deliver excellence in every detail</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" data-service="haircut">
+                    <div class="service-icon">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h3>Classic Haircut</h3>
+                    <p>Precision haircut with consultation, shampoo, and styling</p>
+                    <div class="service-price">$35</div>
+                    <div class="service-duration"><i class="far fa-clock"></i> 45 min</div>
+                    <a href="#booking" class="service-link" data-service-name="Classic Haircut">
+                        Book Now <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="service-card" data-service="beard">
+                    <div class="service-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Beard Trim</h3>
+                    <p>Expert beard shaping, trimming, and conditioning treatment</p>
+                    <div class="service-price">$25</div>
+                    <div class="service-duration"><i class="far fa-clock"></i> 30 min</div>
+                    <a href="#booking" class="service-link" data-service-name="Beard Trim">
+                        Book Now <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="service-card" data-service="full-grooming">
+                    <div class="service-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>Full Grooming</h3>
+                    <p>Complete haircut + beard trim + hot towel + facial treatment</p>
+                    <div class="service-price">$65</div>
+                    <div class="service-duration"><i class="far fa-clock"></i> 75 min</div>
+                    <a href="#booking" class="service-link" data-service-name="Full Grooming">
+                        Book Now <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="service-card" data-service="hair-design">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>Hair Design</h3>
+                    <p>Custom hair art, line-ups, and creative designs</p>
+                    <div class="service-price">$45</div>
+                    <div class="service-duration"><i class="far fa-clock"></i> 60 min</div>
+                    <a href="#booking" class="service-link" data-service-name="Hair Design">
+                        Book Now <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="service-card" data-service="hot-towel">
+                    <div class="service-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>Hot Towel Shave</h3>
+                    <p>Traditional straight razor shave with hot towel treatment</p>
+                    <div class="service-price">$40</div>
+                    <div class="service-duration"><i class="far fa-clock"></i> 45 min</div>
+                    <a href="#booking" class="service-link" data-service-name="Hot Towel Shave">
+                        Book Now <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="service-card" data-service="kids">
+                    <div class="service-icon">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <h3>Kids Haircut</h3>
+                    <p>Gentle and fun haircut experience for children under 12</p>
+                    <div class="service-price">$20</div>
+                    <div class="service-duration"><i class="far fa-clock"></i> 30 min</div>
+                    <a href="#booking" class="service-link" data-service-name="Kids Haircut">
+                        Book Now <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <div class="about-img-wrapper">
+                        <div class="about-placeholder">
+                            <i class="fas fa-cut"></i>
+                            <span>BarberPro Studio</span>
+                        </div>
+                        <div class="experience-badge">
+                            <span class="exp-number">12+</span>
+                            <span class="exp-text">Years of Excellence</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <span class="section-tag">About Us</span>
+                    <h2 class="section-title">More Than Just a <span class="gold">Barber Shop</span></h2>
+                    <p class="about-text">At BarberPro, we believe every man deserves to look and feel his best. Our master barbers combine traditional techniques with modern trends to create looks that are uniquely you.</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Master Certified Barbers</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Premium Products Only</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Relaxing Atmosphere</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Walk-ins Welcome</span>
+                        </div>
+                    </div>
+                    <div class="about-hours">
+                        <h3><i class="far fa-clock"></i> Working Hours</h3>
+                        <div class="hours-grid">
+                            <div class="hour-row">
+                                <span>Monday - Friday</span>
+                                <span>9:00 AM - 8:00 PM</span>
+                            </div>
+                            <div class="hour-row">
+                                <span>Saturday</span>
+                                <span>9:00 AM - 6:00 PM</span>
+                            </div>
+                            <div class="hour-row">
+                                <span>Sunday</span>
+                                <span class="closed">Closed</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Testimonials</span>
+                <h2 class="section-title">What Our <span class="gold">Clients</span> Say</h2>
+            </div>
+            <div class="testimonials-slider">
+                <div class="testimonials-track" id="testimonialsTrack">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Best barber shop in town! The attention to detail is incredible. My fade has never looked better. Highly recommend the Full Grooming package."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">JD</div>
+                            <div class="author-info">
+                                <h4>James Davidson</h4>
+                                <span>Regular Client</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"The online booking system is so convenient. No more waiting in line. The barbers are true artists and the atmosphere is always relaxing."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">MR</div>
+                            <div class="author-info">
+                                <h4>Michael Roberts</h4>
+                                <span>Monthly Client</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Brought my son for his first real haircut and they were so patient and professional. He loved it! We'll definitely be coming back regularly."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">SW</div>
+                            <div class="author-info">
+                                <h4>Samuel Williams</h4>
+                                <span>Family Client</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"The hot towel shave experience is absolutely phenomenal. It's like a mini spa session for your face. Worth every penny!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">AK</div>
+                            <div class="author-info">
+                                <h4>Alexander Kim</h4>
+                                <span>Premium Client</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <button class="slider-btn" id="prevSlide"><i class="fas fa-chevron-left"></i></button>
+                    <div class="slider-dots" id="sliderDots"></div>
+                    <button class="slider-btn" id="nextSlide"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready for a Fresh <span class="gold">New Look?</span></h2>
+                <p>Book your appointment today and experience the BarberPro difference</p>
+                <a href="#booking" class="btn btn-primary btn-lg">
+                    <i class="fas fa-calendar-check"></i>
+                    Book Your Appointment
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="booking">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Book Online</span>
+                <h2 class="section-title">Schedule Your <span class="gold">Appointment</span></h2>
+                <p class="section-desc">Choose your service, pick a date and time, and you're all set!</p>
+            </div>
+            <div class="booking-container">
+                <div class="booking-steps" id="bookingSteps">
+                    <div class="step active" data-step="1">
+                        <span class="step-number">1</span>
+                        <span class="step-label">Service</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" data-step="2">
+                        <span class="step-number">2</span>
+                        <span class="step-label">Date & Time</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" data-step="3">
+                        <span class="step-number">3</span>
+                        <span class="step-label">Details</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" data-step="4">
+                        <span class="step-number">4</span>
+                        <span class="step-label">Confirm</span>
+                    </div>
+                </div>
+
+                <!-- Step 1: Select Service -->
+                <div class="booking-step-content" id="step1Content">
+                    <h3><i class="fas fa-concierge-bell"></i> Select a Service</h3>
+                    <div class="service-selection-grid">
+                        <div class="service-option" data-service="Classic Haircut" data-price="35" data-duration="45">
+                            <div class="service-option-info">
+                                <h4>Classic Haircut</h4>
+                                <p>Precision cut with shampoo & style</p>
+                            </div>
+                            <div class="service-option-meta">
+                                <span class="price">$35</span>
+                                <span class="duration">45 min</span>
+                            </div>
+                        </div>
+                        <div class="service-option" data-service="Beard Trim" data-price="25" data-duration="30">
+                            <div class="service-option-info">
+                                <h4>Beard Trim</h4>
+                                <p>Expert shaping & conditioning</p>
+                            </div>
+                            <div class="service-option-meta">
+                                <span class="price">$25</span>
+                                <span class="duration">30 min</span>
+                            </div>
+                        </div>
+                        <div class="service-option" data-service="Full Grooming" data-price="65" data-duration="75">
+                            <div class="service-option-info">
+                                <h4>Full Grooming</h4>
+                                <p>Haircut + beard + hot towel + facial</p>
+                            </div>
+                            <div class="service-option-meta">
+                                <span class="price">$65</span>
+                                <span class="duration">75 min</span>
+                            </div>
+                        </div>
+                        <div class="service-option" data-service="Hair Design" data-price="45" data-duration="60">
+                            <div class="service-option-info">
+                                <h4>Hair Design</h4>
+                                <p>Custom art & creative designs</p>
+                            </div>
+                            <div class="service-option-meta">
+                                <span class="price">$45</span>
+                                <span class="duration">60 min</span>
+                            </div>
+                        </div>
+                        <div class="service-option" data-service="Hot Towel Shave" data-price="40" data-duration="45">
+                            <div class="service-option-info">
+                                <h4>Hot Towel Shave</h4>
+                                <p>Traditional straight razor shave</p>
+                            </div>
+                            <div class="service-option-meta">
+                                <span class="price">$40</span>
+                                <span class="duration">45 min</span>
+                            </div>
+                        </div>
+                        <div class="service-option" data-service="Kids Haircut" data-price="20" data-duration="30">
+                            <div class="service-option-info">
+                                <h4>Kids Haircut</h4>
+                                <p>Fun experience for under 12</p>
+                            </div>
+                            <div class="service-option-meta">
+                                <span class="price">$20</span>
+                                <span class="duration">30 min</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="booking-nav">
+                        <button class="btn btn-primary next-step-btn" id="toStep2" disabled>
+                            Continue <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Date & Time -->
+                <div class="booking-step-content" id="step2Content" style="display:none;">
+                    <h3><i class="far fa-calendar-alt"></i> Choose Date & Time</h3>
+                    <div class="datetime-grid">
+                        <div class="calendar-section">
+                            <div class="calendar-header">
+                                <button id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                                <h4 id="calendarMonthYear"></h4>
+                                <button id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                            <div class="calendar-weekdays">
+                                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                            </div>
+                            <div class="calendar-days" id="calendarDays"></div>
+                        </div>
+                        <div class="time-section">
+                            <h4>Available Time Slots</h4>
+                            <p class="time-hint">Select a date to see available times</p>
+                            <div class="time-slots" id="timeSlots"></div>
+                        </div>
+                    </div>
+                    <div class="booking-nav">
+                        <button class="btn btn-outline prev-step-btn" id="toStep1Back">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button class="btn btn-primary next-step-btn" id="toStep3" disabled>
+                            Continue <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Details -->
+                <div class="booking-step-content" id="step3Content" style="display:none;">
+                    <h3><i class="fas fa-user-edit"></i> Your Details</h3>
+                    <form id="bookingForm" class="booking-form">
+                        <div class="form-group">
+                            <label for="clientName">Full Name *</label>
+                            <input type="text" id="clientName" placeholder="Enter your full name" required>
+                            <span class="error-msg" id="nameError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="clientPhone">Phone Number *</label>
+                            <input type="tel" id="clientPhone" placeholder="+1 (555) 123-4567" required>
+                            <span class="error-msg" id="phoneError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="clientEmail">Email (Optional)</label>
+                            <input type="email" id="clientEmail" placeholder="your@email.com">
+                            <span class="error-msg" id="emailError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="clientNotes">Special Requests (Optional)</label>
+                            <textarea id="clientNotes" rows="3" placeholder="Any special requests or preferences..."></textarea>
+                        </div>
+                    </form>
+                    <div class="booking-nav">
+                        <button class="btn btn-outline prev-step-btn" id="toStep2Back">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button class="btn btn-primary next-step-btn" id="toStep4">
+                            Review Booking <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Confirmation -->
+                <div class="booking-step-content" id="step4Content" style="display:none;">
+                    <h3><i class="fas fa-clipboard-check"></i> Review & Confirm</h3>
+                    <div class="booking-summary" id="bookingSummary"></div>
+                    <div class="booking-nav">
+                        <button class="btn btn-outline prev-step-btn" id="toStep3Back">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button class="btn btn-primary" id="confirmBooking">
+                            <i class="fas fa-check-circle"></i> Confirm Booking
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Success Message -->
+                <div class="booking-success" id="bookingSuccess" style="display:none;">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2>Booking Confirmed!</h2>
+                    <p>Your appointment has been successfully scheduled. We'll send you a confirmation shortly.</p>
+                    <div class="booking-reference" id="bookingRef"></div>
+                    <div class="success-buttons">
+                        <a href="#home" class="btn btn-outline">Back to Home</a>
+                        <button class="btn btn-primary" id="bookAnother">Book Another</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="logo">
+                        <i class="fas fa-cut"></i>
+                        <span>Barber<span class="gold">Pro</span></span>
+                    </a>
+                    <p>Premium barber shop delivering exceptional grooming experiences since 2012.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#booking">Book Now</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Classic Haircut</a></li>
+                        <li><a href="#services">Beard Trim</a></li>
+                        <li><a href="#services">Full Grooming</a></li>
+                        <li><a href="#services">Hot Towel Shave</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Style Street, NY 10001</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@barberpro.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 BarberPro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/15551234567?text=Hi!%20I'd%20like%20to%20book%20an%20appointment" class="whatsapp-btn" target="_blank" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Chat with us!</span>
+    </a>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-info-circle"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+</body>
+</html>
